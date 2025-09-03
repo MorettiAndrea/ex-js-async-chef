@@ -21,6 +21,18 @@
 const urlRecipes="https://dummyjson.com/recipes/"
 const urlUsers="https://dummyjson.com/users/"
 
+async function getChefBirthday(id){
+    try{
+        const getData= await fetch(`${urlRecipes}${id}`)
+        const recipeData = await getData.json()
+        const chefId =  recipeData.userId
+        return chefId
+    }
+    catch{
+        console.error("errore nel recupero della ricetta");
+        
+    }
+}
 
 // 🎯 Bonus 1
 // Attualmente, se la prima richiesta non trova una ricetta, la seconda richiesta potrebbe comunque essere eseguita causando errori a cascata.
