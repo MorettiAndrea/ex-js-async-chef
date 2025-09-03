@@ -22,15 +22,21 @@ const urlRecipes="https://dummyjson.com/recipes/"
 const urlUsers="https://dummyjson.com/users/"
 
 async function getChefBirthday(id){
+    let recipeData;
+    let chefData;
     try{
-        const getData= await fetch(`${urlRecipes}${id}`)
-        const recipeData = await getData.json()
+        const getRecipeData= await fetch(`${urlRecipes}${id}`)
+         recipeData = await getRecipeData.json()
         const chefId =  recipeData.userId
-        return chefId
+        const getChefData = await fetch(`${urlUsers}${chefId}`)
+         chefData = await getChefData.json()
+        const chefBirthDate = chefData.birthDate
+        return chefBirthDate
     }
     catch{
-        console.error("errore nel recupero della ricetta");
-        
+     if(!recipeData){throw new Error("Errore nel recupero della ricetta")}
+     if(!chefData){throw new Error("Errore nel recupero dei dati dello chef")}
+     throw new Error("Errore nell'esecuzione")
     }
 }
 
